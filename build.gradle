@@ -41,6 +41,21 @@ java {
 	targetCompatibility = JavaVersion.VERSION_25
 }
 
+// Exercise Modrinth version selection without requiring a published project.
+tasks.register('checkUpdateSelection', JavaExec) {
+	dependsOn testClasses
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'net.disableslimechunks.util.ModrinthUpdateCheckerTest'
+}
+
+tasks.named('check') {
+	dependsOn checkUpdateSelection
+}
+
+tasks.named('test') {
+	failOnNoDiscoveredTests = false
+}
+
 jar {
 	from("LICENSE") {
 		rename { "${it}_${project.name}" }

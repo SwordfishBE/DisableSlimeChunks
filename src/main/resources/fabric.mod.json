@@ -25,9 +25,9 @@
 		"disable_slime_chunks.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": ">=26.2 <26.4-",
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4-alpha.6 <=26.4",
 		"java": ">=25",
-		"fabric-api": ">=0.158.0"
+		"fabric-api": ">=0.165.1"
 	}
 }

@@ -31,6 +31,11 @@ public final class ModrinthUpdateCheckerTest {
 				snapshotResponse, "1.1.0", "26.4-snapshot-6").orElse(null));
 		check("1.1.2", ModrinthUpdateChecker.findNewestCompatible(
 				snapshotResponse, "1.1.0", "26.4").orElse(null));
+		String preReleaseResponse = """
+				[{"version_number":"1.1.1","version_type":"release","status":"listed","loaders":["fabric"],"game_versions":["26.4-pre-2"]}]
+				""";
+		check("1.1.1", ModrinthUpdateChecker.findNewestCompatible(
+				preReleaseResponse, "1.1.0", "26.4-pre-2").orElse(null));
 		System.out.println("Modrinth update selection checks passed.");
 	}
 
